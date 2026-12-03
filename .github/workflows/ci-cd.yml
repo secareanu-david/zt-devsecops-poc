@@ -258,7 +258,7 @@ jobs:
         run: |
           az webapp config appsettings set -g rg-zt-app -n "app-zt-$SUFFIX" \
             --settings BUILD_SHA="$GITHUB_SHA" --output none
-          az webapp deploy -g rg-zt-app -n "app-zt-$SUFFIX" --src-path app.zip --type zip
+          az webapp deploy -g rg-zt-app -n "app-zt-$SUFFIX" --src-path app.zip --type zip --track-status false
       - name: Smoke test
         run: |
           for i in $(seq 1 12); do
