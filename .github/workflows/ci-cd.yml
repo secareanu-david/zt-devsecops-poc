@@ -25,6 +25,7 @@ env:
   BETTERLEAKS_IMAGE: ghcr.io/betterleaks/betterleaks@sha256:c4955cc2a56492588a319e65577bc1bb4435704678aed8b1c4d78ad803476544
   KICS_IMAGE: checkmarx/kics@sha256:49ccc54b6ae7f5d5fc95e96f8f95c18c57f3bba047ab611a03d80792bdff6757
   TRIVY_IMAGE: aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+  ZAP_IMAGE: zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
 
 jobs:
   gate-secrets:
@@ -288,3 +289,107 @@ jobs:
           curl -fsS -X PATCH -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
             -d '{"views":{"op":"add","path":"/views/-","value":"Release"}}' \
             "https://pkgs.dev.azure.com/${ADO_ORG}/zt-devsecops/_apis/packaging/feeds/zt-npm/npm/zt-devsecops-app/versions/${V}?api-version=7.1"
+
+  container:
+    needs: build-and-test
+    if: ${{ !cancelled() && !failure() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    outputs:
+      ref: ${{ steps.push.outputs.ref }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.PACKAGES_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Feed credentials
+        env:
+          ADO_ORG: ${{ vars.ADO_ORG }}
+          ADO_PROJECT: ${{ vars.ADO_PROJECT }}
+          ADO_FEED: ${{ vars.ADO_FEED }}
+        run: ./scripts/npm-feed-auth.sh
+      - name: Build the image
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          DOCKER_BUILDKIT=1 docker build --secret id=npmrc,src="$HOME/.npmrc" -t "$IMAGE:$GITHUB_SHA" .
+      - name: Trivy image scan (high and critical, fixable)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" "$TRIVY_IMAGE" image \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --format json --output /out/trivy-image.json "$IMAGE:$GITHUB_SHA"
+      - name: Generate the SBOM (CycloneDX)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" "$TRIVY_IMAGE" image \
+            --format cyclonedx --output /out/sbom.cdx.json "$IMAGE:$GITHUB_SHA"
+      - name: Push and capture the digest
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA" | cut -d@ -f2)
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
+          echo "ref=$IMAGE@$DIGEST" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      - uses: actions/attest-sbom@bd218ad0dbcb3e146bd073d1d9c6d78e08aa8a0b # v2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          sbom-path: sbom.cdx.json
+          push-to-registry: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: container-reports
+          path: |
+            trivy-image.json
+            sbom.cdx.json
+          if-no-files-found: ignore
+
+  deploy-container:
+    needs: [container, deploy]
+    if: ${{ !cancelled() && !failure() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    env:
+      SUFFIX: ${{ vars.SUFFIX }}
+      REF: ${{ needs.container.outputs.ref }}
+    steps:
+      - name: Verify provenance and SBOM attestations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          gh attestation verify "oci://$REF" --repo "$GITHUB_REPOSITORY"
+          gh attestation verify "oci://$REF" --repo "$GITHUB_REPOSITORY" --predicate-type https://cyclonedx.org/bom
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy the verified digest and smoke test
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp update -g rg-zt-app -n "ca-zt-$SUFFIX" --image "$REF" --output none
+          az containerapp ingress update -g rg-zt-app -n "ca-zt-$SUFFIX" --target-port 8080 --output none
+          FQDN=$(az containerapp show -g rg-zt-app -n "ca-zt-$SUFFIX" --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 12); do curl -fsS "https://$FQDN/health" && exit 0; sleep 10; done
+          exit 1
