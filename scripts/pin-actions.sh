@@ -7,6 +7,7 @@ for f in .github/workflows/*.yml; do
     action="${ref%@*}"; tag="${ref#*@}"
     repo=$(echo "$action" | cut -d/ -f1-2)
     sha=$(git ls-remote "https://github.com/$repo" "refs/tags/$tag" "refs/tags/$tag^{}" | tail -n1 | cut -f1)
+    [ -z "$sha" ] && sha=$(git ls-remote "https://github.com/$repo" "refs/heads/$tag" | cut -f1)
     if [ -z "$sha" ]; then echo "No SHA found for $ref" >&2; exit 1; fi
     sed -i "s|uses: $action@$tag\$|uses: $action@$sha # $tag|" "$f"
     echo "$ref -> $sha"

@@ -1,5 +1,5 @@
 name: ci-cd
-run-name: "ci-cd L${{ inputs.gate_level || '4' }} (${{ github.event_name }})"
+run-name: "ci-cd L${{ inputs.gate_level || '5' }} (${{ github.event_name }})"
 
 on:
   push:
@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       gate_level:
-        description: "0 = no gates, 1 = +secrets, 2 = +SAST, 3 = +SCA, 4 = all gates"
+        description: "0 = no gates, 1 = +secrets, 2 = +SAST, 3 = +SCA, 4 = +IaC, 5 = +DAST"
         type: choice
-        options: ["0", "1", "2", "3", "4"]
-        default: "4"
+        options: ["0", "1", "2", "3", "4", "5"]
+        default: "5"
 
 permissions:
   contents: read
@@ -29,7 +29,7 @@ env:
 
 jobs:
   gate-secrets:
-    if: ${{ (inputs.gate_level || '4') >= '1' }}
+    if: ${{ (inputs.gate_level || '5') >= '1' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -52,7 +52,7 @@ jobs:
           if-no-files-found: ignore
 
   gate-sast:
-    if: ${{ (inputs.gate_level || '4') >= '2' }}
+    if: ${{ (inputs.gate_level || '5') >= '2' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -84,7 +84,7 @@ jobs:
           test "$COUNT" -eq 0
 
   gate-sca:
-    if: ${{ (inputs.gate_level || '4') >= '3' }}
+    if: ${{ (inputs.gate_level || '5') >= '3' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -132,7 +132,7 @@ jobs:
           if-no-files-found: ignore
 
   gate-iac:
-    if: ${{ (inputs.gate_level || '4') >= '4' }}
+    if: ${{ (inputs.gate_level || '5') >= '4' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -165,8 +165,68 @@ jobs:
             checkov.json
           if-no-files-found: ignore
 
+  gate-dast:
+    if: ${{ (inputs.gate_level || '5') >= '5' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ vars.PACKAGES_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Feed credentials
+        env:
+          ADO_ORG: ${{ vars.ADO_ORG }}
+          ADO_PROJECT: ${{ vars.ADO_PROJECT }}
+          ADO_FEED: ${{ vars.ADO_FEED }}
+        run: ./scripts/npm-feed-auth.sh
+      - name: Start the app inside the runner
+        working-directory: app
+        run: |
+          npm ci --omit=dev
+          PORT=3000 nohup node src/server.js > ../app.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/health && break; sleep 1; done
+      - name: ZAP baseline scan
+        run: |
+          mkdir -p zap && cp .zap/rules.tsv zap/ && chmod -R a+rwx zap
+          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" "$ZAP_IMAGE" \
+            zap-baseline.py -t http://localhost:3000 -c rules.tsv -I \
+            -r zap-report.html -J zap-report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: zap-report
+          path: |
+            zap/
+            app.log
+          if-no-files-found: ignore
+
+  dependency-review:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure
+
   build-and-test:
-    needs: [gate-secrets, gate-sast, gate-sca, gate-iac]
+    needs: [gate-secrets, gate-sast, gate-sca, gate-iac, gate-dast, dependency-review]
     if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-24.04
     permissions:
