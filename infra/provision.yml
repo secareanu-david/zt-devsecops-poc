@@ -44,9 +44,10 @@
         allow_blob_public_access: false
         allow_shared_key_access: false
         network_acls:
-                  default_action: Deny
-                  bypass: AzureServices
-        - name: Read the container app's ingress settings
+          default_action: Deny
+          bypass: AzureServices
+
+    - name: Read the container app's ingress settings
       azure.azcollection.azure_rm_resource_info:
         resource_group: "{{ resource_group }}"
         provider: App
