@@ -4,6 +4,7 @@ const WATCHED = [
   'microsoft.web/sites/write',
   'microsoft.web/sites/config/write',
   'microsoft.storage/storageaccounts/write',
+  'microsoft.app/containerapps/write',
 ];
 const OID_CLAIM = 'http://schemas.microsoft.com/identity/claims/objectidentifier';
 

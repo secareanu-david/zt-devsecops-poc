@@ -144,8 +144,8 @@ jobs:
       - name: KICS on the Ansible playbooks (gate on HIGH)
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo "$KICS_IMAGE" scan \
-            -p infra -o kics-out --report-formats json,sarif \
-            --type Ansible --fail-on high --no-progress
+            -p infra,Dockerfile -o kics-out --report-formats json,sarif \
+            --type Ansible,Dockerfile --fail-on high --no-progress
       - name: Checkov on the same files (report only, for comparison)
         if: ${{ !cancelled() }}
         run: |
