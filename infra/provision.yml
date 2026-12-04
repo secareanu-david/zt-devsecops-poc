@@ -46,3 +46,25 @@
         network_acls:
                   default_action: Deny
                   bypass: AzureServices
+        - name: Read the container app's ingress settings
+      azure.azcollection.azure_rm_resource_info:
+        resource_group: "{{ resource_group }}"
+        provider: App
+        resource_type: containerApps
+        resource_name: "{{ containerapp_name }}"
+        api_version: "2024-03-01"
+      register: ca
+
+    - name: Detect plain-HTTP ingress on the container app
+      ansible.builtin.debug:
+        msg: "Drift: ingress allowInsecure is true"
+      when: ca.response[0].properties.configuration.ingress.allowInsecure | default(false) | bool
+      changed_when: true
+
+    - name: Enforce HTTPS-only ingress on the container app
+      ansible.builtin.command: >-
+        az containerapp ingress update -g {{ resource_group }} -n {{ containerapp_name }}
+        --allow-insecure false --output none
+      when:
+        - ca.response[0].properties.configuration.ingress.allowInsecure | default(false) | bool
+        - not ansible_check_mode
