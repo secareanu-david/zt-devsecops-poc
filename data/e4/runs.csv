@@ -1,0 +1,6 @@
+scenario,rep,t0,result,run_id,event_time,workflow_started,check_finished,remediated,drift_tasks,outcome
+R1,1,2026-12-10T23:25:30.843528Z,refused,,,,,,,refused_by_policy
+R2,1,2026-12-10T23:26:11.069667Z,applied,48672351666,2026-12-10T23:26:16.9267155Z,2026-12-10T23:28:09Z,2026-12-10T23:28:35Z,2026-12-10T23:29:23Z,1,ok
+R3,1,2026-12-10T23:30:09.436788Z,applied,48672990721,2026-12-10T23:30:14.4043265Z,2026-12-10T23:32:06Z,2026-12-10T23:32:28Z,2026-12-10T23:33:08Z,1,ok
+R4,1,2026-12-10T23:33:54.573073Z,refused,,,,,,,refused_by_policy
+R5,1,2026-12-10T23:34:32.283838Z,refused,,,,,,,refused_by_policy

@@ -13,7 +13,7 @@ CMDS = {
     "R5": ["az", "storage", "account", "update", "-g", RG, "-n", ST, "--https-only", "false"],
     "R6": ["az", "containerapp", "ingress", "update", "-g", RG, "-n", CA, "--allow-insecure", "true"],
 }
-OUT = "data/e3"
+OUT = os.environ.get("E_OUT", "data/e3")
 FIELDS = ["scenario", "rep", "t0", "result", "run_id", "event_time", "workflow_started",
           "check_finished", "remediated", "drift_tasks", "outcome"]
 
@@ -122,7 +122,8 @@ def main():
         row = {"scenario": s, "rep": i, "t0": t0.strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
                "result": "applied" if res.returncode == 0 else "refused"}
         if res.returncode != 0:
-            row["outcome"] = "refused"
+            row["outcome"] = "refused_by_policy" if "RequestDisallowedByPolicy" in res.stderr else "refused_other"
+            open(f"{OUT}/refusals.log", "a").write(f"=== {s}#{i}\n{res.stderr}\n")
             print(f"[{k}/{len(todo)}] {s}#{i} refused: {res.stderr.strip()[:120]}")
         else:
             rid, tj, outcome = wait_for(t0, seen, a.limit)
