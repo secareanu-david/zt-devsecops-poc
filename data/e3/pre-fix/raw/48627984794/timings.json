@@ -1,0 +1,9 @@
+{
+  "trigger": "repository_dispatch",
+  "event_time": "2026-12-10T19:25:32.6948473Z",
+  "resource": "/subscriptions/eb726bdd-8dae-4521-9746-083042e7d3c5/resourceGroups/rg-zt-app/providers/Microsoft.Web/sites/app-zt-ds2003",
+  "workflow_started": "2026-12-10T19:27:47Z",
+  "check_finished": "2026-12-10T19:28:12Z",
+  "remediated": "2026-12-10T19:29:07Z",
+  "drift_tasks": 1
+}
