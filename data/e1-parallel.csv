@@ -1,0 +1,7 @@
+level,gate_compute_s,slowest_gate_s,to_build_s,wall_added_vs_L0,slowest_gate
+0,0.0,0.0,3.0,0.0,none
+1,13.5,13.5,20.0,17.0,gate-secrets
+2,73.5,62.0,68.5,65.5,gate-sast
+3,110.5,63.0,69.0,66.0,gate-sast
+4,163.5,61.5,67.5,64.5,gate-sast
+5,242.0,77.5,84.5,81.5,gate-dast
