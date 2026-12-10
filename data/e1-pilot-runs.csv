@@ -1,0 +1,7 @@
+seq,level,run_id,dispatched_at,conclusion,title
+1,0,47671720809,2026-12-06T16:13:38Z,success,"ci-cd L0 (workflow_dispatch)"
+2,1,47672413574,2026-12-06T16:20:20Z,success,"ci-cd L1 (workflow_dispatch)"
+3,2,47673036365,2026-12-06T16:26:21Z,success,"ci-cd L2 (workflow_dispatch)"
+4,3,47673725092,2026-12-06T16:33:06Z,success,"ci-cd L3 (workflow_dispatch)"
+5,4,47674405155,2026-12-06T16:39:51Z,success,"ci-cd L4 (workflow_dispatch)"
+6,5,47675053551,2026-12-06T16:46:16Z,success,"ci-cd L5 (workflow_dispatch)"

@@ -1,0 +1,32 @@
+Valid runs per level: {0: 20, 1: 20, 2: 20, 3: 20, 4: 20, 5: 20}
+Commits measured (must be 1): ['94408dc60b6165697aec180fba344182cb1ad059']
+Queue wait before the run started (s): {'count': 120.0, 'mean': 14.8, 'std': 27.7, 'min': 2.0, '25%': 2.0, '50%': 3.0, '75%': 5.0, 'max': 106.0}
+
+=== Gate cost: seconds from first job start to build start ===
+          n   min    q1  median    q3   max  iqr  added_vs_L0  step_vs_prev
+level                                                                      
+0      20.0   2.0   3.0     3.0   3.2   4.0  0.2          0.0           NaN
+1      20.0  12.0  15.8    20.0  22.0  26.0  6.2         17.0          17.0
+2      20.0  55.0  65.5    68.5  71.0  86.0  5.5         65.5          48.5
+3      20.0  53.0  65.5    69.0  71.0  78.0  5.5         66.0           0.5
+4      20.0  60.0  64.0    67.5  71.2  77.0  7.2         64.5          -1.5
+5      20.0  77.0  80.8    84.5  89.2  93.0  8.5         81.5          17.0
+
+Kruskal-Wallis: H=100.93, p=3.368e-20
+  L0 vs L1: p=3.778e-08, Holm-adjusted p=1.889e-07
+  L1 vs L2: p=6.569e-08, Holm-adjusted p=2.628e-07
+  L2 vs L3: p=0.9567, Holm-adjusted p=1
+  L3 vs L4: p=0.8814, Holm-adjusted p=1
+  L4 vs L5: p=7.074e-08, Holm-adjusted p=2.628e-07
+
+=== Parallel gates: sum of gate times vs wall-clock added (medians, s) ===
+       gate_compute_s  slowest_gate_s  to_build_s  wall_added_vs_L0  slowest_gate
+level                                                                            
+0                 0.0             0.0         3.0               0.0          none
+1                13.5            13.5        20.0              17.0  gate-secrets
+2                73.5            62.0        68.5              65.5     gate-sast
+3               110.5            63.0        69.0              66.0     gate-sast
+4               163.5            61.5        67.5              64.5     gate-sast
+5               242.0            77.5        84.5              81.5     gate-dast
+
+Saved data/e1-gate-cost.png
