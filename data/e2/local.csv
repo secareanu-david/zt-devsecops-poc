@@ -1,0 +1,12 @@
+plant,tool,result
+S1,pre-commit,blocked
+S2,pre-commit,blocked
+S3,pre-commit,blocked
+S4,pre-commit,blocked
+S5,pre-commit,blocked
+S1,push-protection,not detected
+S2,push-protection,blocked
+S3,push-protection,not detected
+S4,push-protection,not detected
+S5,push-protection,not detected
+K1,trivy-image-local,59 fixable HIGH/CRITICAL findings in node:18.12.0-alpine
