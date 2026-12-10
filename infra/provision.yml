@@ -23,9 +23,9 @@
         frameworks:
           - name: node
             version: "{{ node_version }}"
-        https_only: true
-        min_tls_version: "1.2"
-        ftps_state: Disabled
+        https_only: false
+        min_tls_version: "1.0"
+        ftps_state: AllAllowed
         http20_enabled: true
         identity:
           type: SystemAssigned
@@ -39,9 +39,9 @@
         location: "{{ location }}"
         account_type: Standard_LRS
         kind: StorageV2
-        https_only: true
+        https_only: false
         minimum_tls_version: TLS1_2
-        allow_blob_public_access: false
+        allow_blob_public_access: true
         allow_shared_key_access: false
         network_acls:
           default_action: Deny
