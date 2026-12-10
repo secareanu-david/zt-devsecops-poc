@@ -1,0 +1,153 @@
+=== R1#1
+ERROR: (RequestDisallowedByPolicy) Resource 'app-zt-ds2003' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"ZT: App Service apps should only be accessible over HTTPS","id":"/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-app-https"},"policyDefinition":{"name":"App Service apps should only be accessible over HTTPS","id":"/providers/Microsoft.Authorization/policyDefinitions/a4af4a39-4135-47fb-b175-47fbdf85311d","version":"4.0.0"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'app-zt-ds2003' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"ZT: App Service apps should only be accessible over HTTPS","id":"/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-app-https"},"policyDefinition":{"name":"App Service apps should only be accessible over HTTPS","id":"/providers/Microsoft.Authorization/policyDefinitions/a4af4a39-4135-47fb-b175-47fbdf85311d","version":"4.0.0"}}]'.
+Target: app-zt-ds2003
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "type",
+                "path": "type",
+                "expressionValue": "Microsoft.Web/sites",
+                "targetValue": "Microsoft.Web/sites",
+                "operator": "Equals"
+            },
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "kind",
+                "path": "kind",
+                "expressionValue": "app,linux",
+                "targetValue": "functionapp",
+                "operator": "NotContains"
+            },
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "Microsoft.Web/sites/httpsOnly",
+                "path": "properties.httpsOnly",
+                "expressionValue": false,
+                "targetValue": "false",
+                "operator": "Equals"
+            }
+        ]
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a4af4a39-4135-47fb-b175-47fbdf85311d",
+    "policyDefinitionName": "a4af4a39-4135-47fb-b175-47fbdf85311d",
+    "policyDefinitionDisplayName": "App Service apps should only be accessible over HTTPS",
+    "policyDefinitionVersion": "4.0.0",
+    "policyDefinitionEffect": "Deny",
+    "policyAssignmentId": "/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-app-https",
+    "policyAssignmentName": "zt-app-https",
+    "policyAssignmentDisplayName": "ZT: App Service apps should only be accessible over HTTPS",
+    "policyAssignmentScope": "/subscriptions/<id>/resourceGroups/rg-zt-app",
+    "policyAssignmentParameters": {
+        "effect": "Deny"
+    },
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}
+
+=== R4#1
+ERROR: (RequestDisallowedByPolicy) Resource 'stztds2003' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"ZT: Storage account public access should be disallowed","id":"/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-st-public"},"policyDefinition":{"name":"Storage account public access should be disallowed","id":"/providers/Microsoft.Authorization/policyDefinitions/4fa4b6c0-31ca-4c0d-b10d-24b96f62a751","version":"3.1.1"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'stztds2003' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"ZT: Storage account public access should be disallowed","id":"/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-st-public"},"policyDefinition":{"name":"Storage account public access should be disallowed","id":"/providers/Microsoft.Authorization/policyDefinitions/4fa4b6c0-31ca-4c0d-b10d-24b96f62a751","version":"3.1.1"}}]'.
+Target: stztds2003
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "type",
+                "path": "type",
+                "expressionValue": "Microsoft.Storage/storageAccounts",
+                "targetValue": "Microsoft.Storage/storageAccounts",
+                "operator": "Equals"
+            },
+            {
+                "result": "False",
+                "expressionKind": "Field",
+                "expression": "id",
+                "path": "id",
+                "expressionValue": "/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Storage/storageAccounts/stztds2003",
+                "targetValue": "/resourceGroups/aro-",
+                "operator": "Contains"
+            },
+            {
+                "result": "False",
+                "expressionKind": "Field",
+                "expression": "Microsoft.Storage/storageAccounts/allowBlobPublicAccess",
+                "path": "properties.allowBlobPublicAccess",
+                "expressionValue": true,
+                "targetValue": "false",
+                "operator": "Equals"
+            }
+        ]
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4fa4b6c0-31ca-4c0d-b10d-24b96f62a751",
+    "policyDefinitionName": "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751",
+    "policyDefinitionDisplayName": "Storage account public access should be disallowed",
+    "policyDefinitionVersion": "3.1.1",
+    "policyDefinitionEffect": "Deny",
+    "policyAssignmentId": "/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-st-public",
+    "policyAssignmentName": "zt-st-public",
+    "policyAssignmentDisplayName": "ZT: Storage account public access should be disallowed",
+    "policyAssignmentScope": "/subscriptions/<id>/resourceGroups/rg-zt-app",
+    "policyAssignmentParameters": {
+        "effect": "Deny"
+    },
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}
+
+=== R5#1
+ERROR: (RequestDisallowedByPolicy) Resource 'stztds2003' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"ZT: Secure transfer to storage accounts should be enabled","id":"/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-st-secure"},"policyDefinition":{"name":"Secure transfer to storage accounts should be enabled","id":"/providers/Microsoft.Authorization/policyDefinitions/404c3081-a854-4457-ae30-26a93ef643f9","version":"2.0.0"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'stztds2003' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"ZT: Secure transfer to storage accounts should be enabled","id":"/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-st-secure"},"policyDefinition":{"name":"Secure transfer to storage accounts should be enabled","id":"/providers/Microsoft.Authorization/policyDefinitions/404c3081-a854-4457-ae30-26a93ef643f9","version":"2.0.0"}}]'.
+Target: stztds2003
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "type",
+                "path": "type",
+                "expressionValue": "Microsoft.Storage/storageAccounts",
+                "targetValue": "Microsoft.Storage/storageAccounts",
+                "operator": "Equals"
+            },
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "Microsoft.Storage/storageAccounts/supportsHttpsTrafficOnly",
+                "path": "properties.supportsHttpsTrafficOnly",
+                "expressionValue": false,
+                "targetValue": "false",
+                "operator": "Equals"
+            }
+        ]
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/404c3081-a854-4457-ae30-26a93ef643f9",
+    "policyDefinitionName": "404c3081-a854-4457-ae30-26a93ef643f9",
+    "policyDefinitionDisplayName": "Secure transfer to storage accounts should be enabled",
+    "policyDefinitionVersion": "2.0.0",
+    "policyDefinitionEffect": "Deny",
+    "policyAssignmentId": "/subscriptions/<id>/resourceGroups/rg-zt-app/providers/Microsoft.Authorization/policyAssignments/zt-st-secure",
+    "policyAssignmentName": "zt-st-secure",
+    "policyAssignmentDisplayName": "ZT: Secure transfer to storage accounts should be enabled",
+    "policyAssignmentScope": "/subscriptions/<id>/resourceGroups/rg-zt-app",
+    "policyAssignmentParameters": {
+        "effect": "Deny"
+    },
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}
+
