@@ -1,7 +1,9 @@
 {
 	"name": "zt-devsecops-app",
 	"version": "1.0.0",
-	"publishConfig": { "registry": "https://pkgs.dev.azure.com/zt-ds2003/zt-devsecops/_packaging/zt-npm/npm/registry/" },
+	"publishConfig": {
+		"registry": "https://pkgs.dev.azure.com/zt-ds2003/zt-devsecops/_packaging/zt-npm/npm/registry/"
+	},
 	"main": "src/server.js",
 	"engines": {
 		"node": ">=22"
@@ -11,7 +13,14 @@
 		"test": "node --test"
 	},
 	"dependencies": {
+		"axios": "^0.21.0",
 		"express": "^5.3.0",
-		"helmet": "^8.3.0"
+		"helmet": "^8.3.0",
+		"jsonwebtoken": "^8.5.1",
+		"lodash": "^4.17.15",
+		"minimist": "^1.2.0"
+	},
+	"devDependencies": {
+		"ejs": "^2.5.5"
 	}
 }
