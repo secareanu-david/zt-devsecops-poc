@@ -1,0 +1,9 @@
+{
+  "trigger": "repository_dispatch",
+  "event_time": "2026-12-10T20:19:33.2343808Z",
+  "resource": "/subscriptions/eb726bdd-8dae-4521-9746-083042e7d3c5/resourceGroups/rg-zt-app/providers/Microsoft.Storage/storageAccounts/stztds2003",
+  "workflow_started": "2026-12-10T20:21:58Z",
+  "check_finished": "2026-12-10T20:22:19Z",
+  "remediated": "",
+  "drift_tasks": 0
+}
