@@ -1,0 +1,107 @@
+branch	tool	id	severity	file	line
+e2/secrets	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/secrets	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/secrets	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/secrets	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/secrets	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/secrets	zap	10055	Medium (High)	CSP: Wildcard Directive	
+e2/secrets	zap	10055	Medium (High)	CSP: style-src unsafe-inline	
+e2/secrets	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/secrets	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/secrets	zap	10049	Informational (Medium)	Storable and Cacheable Content	
+e2/sast	codeql	js/command-line-injection	critical	app/e2-plants/sast.js	7
+e2/sast	codeql	js/server-side-unvalidated-url-redirection	medium	app/e2-plants/sast.js	9
+e2/sast	codeql	js/missing-rate-limiting	high	app/e2-plants/sast.js	8
+e2/sast	codeql	js/missing-rate-limiting	high	app/e2-plants/sast.js	7
+e2/sast	codeql	js/reflected-xss	high	app/e2-plants/sast.js	6
+e2/sast	codeql	js/path-injection	high	app/e2-plants/sast.js	8
+e2/sast	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/sast	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/sast	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/sast	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/sast	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/sast	zap	10055	Medium (High)	CSP: Wildcard Directive	
+e2/sast	zap	10055	Medium (High)	CSP: style-src unsafe-inline	
+e2/sast	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/sast	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/sast	zap	10049	Informational (Medium)	Storable and Cacheable Content	
+e2/sca	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/sca	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/sca	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/sca	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/sca	trivy	CVE-2021-3749	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2025-27152	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-25639	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-42033	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-42035	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-42043	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-44486	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-44487	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-44492	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-44495	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2026-44496	HIGH	axios	0.21.0
+e2/sca	trivy	CVE-2022-23539	HIGH	jsonwebtoken	8.5.1
+e2/sca	trivy	CVE-2020-8203	HIGH	lodash	4.17.15
+e2/sca	trivy	CVE-2021-23337	HIGH	lodash	4.17.15
+e2/sca	trivy	CVE-2026-4800	HIGH	lodash	4.17.15
+e2/sca	trivy	NSWG-ECO-516	HIGH	lodash	4.17.15
+e2/sca	trivy	CVE-2021-44906	CRITICAL	minimist	1.2.0
+e2/sca	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/sca	zap	10055	Medium (High)	CSP: Wildcard Directive	
+e2/sca	zap	10055	Medium (High)	CSP: style-src unsafe-inline	
+e2/sca	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/sca	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/sca	zap	10049	Informational (Medium)	Storable and Cacheable Content	
+e2/iac	codeql	eb8c2560-8bee-4248-9d0d-e80c8641dd91	warning	infra/provision.yml	26
+e2/iac	codeql	2c99a474-2a3c-4c17-8294-53ffa5ed0522	warning	infra/provision.yml	42
+e2/iac	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/iac	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/iac	kics	Storage Account Not Forcing HTTPS	MEDIUM	infra/provision.yml	42
+e2/iac	kics	Web App Accepting Traffic Other Than HTTPS	MEDIUM	infra/provision.yml	26
+e2/iac	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/iac	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/iac	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/iac	zap	10055	Medium (High)	CSP: Wildcard Directive	
+e2/iac	zap	10055	Medium (High)	CSP: style-src unsafe-inline	
+e2/iac	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/iac	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/iac	zap	10049	Informational (Medium)	Storable and Cacheable Content	
+e2/web	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/web	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/web	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/web	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/web	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/web	zap	10038	Medium (High)	Content Security Policy (CSP) Header Not Set	
+e2/web	zap	10020	Medium (Medium)	Missing Anti-clickjacking Header	
+e2/web	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/web	zap	90004	Low (Medium)	Cross-Origin-Opener-Policy Header Missing or Invalid	
+e2/web	zap	90004	Low (Medium)	Cross-Origin-Resource-Policy Header Missing or Invalid	
+e2/web	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/web	zap	10037	Low (Medium)	Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s)	
+e2/web	zap	10021	Low (Medium)	X-Content-Type-Options Header Missing	
+e2/web	zap	10049	Informational (Medium)	Storable and Cacheable Content	
+e2/p1	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/p1	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/p1	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/p1	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/p1	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/p1	zap	10055	Medium (High)	CSP: Wildcard Directive	
+e2/p1	zap	10055	Medium (High)	CSP: style-src unsafe-inline	
+e2/p1	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/p1	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/p1	zap	10049	Informational (Medium)	Storable and Cacheable Content	
+e2/p2	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/p2	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/p2	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/p2	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/p2	trivy	CVE-2019-19771	HIGH	lodahs	1.0.0
+e2/clean	codeql	b03a748a-542d-44f4-bb86-9199ab4fd2d5	note	Dockerfile	6
+e2/clean	codeql	c6473dae-8477-4119-88b7-b909b435ce7b	note	infra/ansible.cfg	1
+e2/clean	kics	Healthcheck Instruction Missing	LOW	Dockerfile	6
+e2/clean	kics	Logging of Sensitive Data In Defaults	LOW	infra/ansible.cfg	1
+e2/clean	zap	10055	Medium (High)	CSP: Failure to Define Directive with No Fallback	
+e2/clean	zap	10055	Medium (High)	CSP: Wildcard Directive	
+e2/clean	zap	10055	Medium (High)	CSP: style-src unsafe-inline	
+e2/clean	zap	90004	Low (Medium)	Cross-Origin-Embedder-Policy Header Missing or Invalid	
+e2/clean	zap	10063	Low (Medium)	Permissions Policy Header Not Set	
+e2/clean	zap	10049	Informational (Medium)	Storable and Cacheable Content	
