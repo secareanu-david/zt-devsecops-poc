@@ -1,0 +1,11 @@
+const express = require('express');
+const { exec } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const router = express.Router();
+router.get('/c1', (req, res) => { res.send('<p>' + req.query.q + '</p>'); });
+router.get('/c2', (req, res) => { exec('ping -c 1 ' + req.query.host, (err, out) => res.send(String(out))); });
+router.get('/c3', (req, res) => { fs.readFile(path.join(__dirname, req.query.file), (err, data) => res.send(data)); });
+router.get('/c4', (req, res) => { res.redirect(req.query.next); });
+router.get('/c5', (req, res) => { const sessionToken = Math.random().toString(36); res.cookie('sessionToken', sessionToken); res.send('ok'); });
+module.exports = router;
