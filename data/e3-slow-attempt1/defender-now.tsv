@@ -1,0 +1,12 @@
+Healthy	2026-11-25T02:21:44.099727+00:00	Storage accounts should prevent shared key access
+Healthy	2026-11-25T02:21:43.661263+00:00	Managed identity should be enabled on web apps
+Healthy	2026-11-25T02:21:43.648047+00:00	Diagnostic logs in App Service should be enabled
+Healthy	2026-11-22T18:38:38.551365+00:00	Storage accounts should restrict network access using virtual network rules
+Unhealthy	2026-11-22T18:38:38.551071+00:00	Storage account should use a private link connection
+Healthy	2026-11-22T18:38:38.396871+00:00	FTPS should be required in web apps
+Healthy	2026-11-22T18:38:38.327838+00:00	TLS should be updated to the latest version for web apps
+Healthy	2026-11-22T18:38:37.849891+00:00	Storage account public access should be disallowed
+Healthy	2026-11-22T18:38:37.777622+00:00	Secure transfer to storage accounts should be enabled
+Healthy	2026-11-22T18:38:37.748070+00:00	Storage accounts should be migrated to new Azure Resource Manager resources
+Healthy	2026-11-22T18:38:37.619578+00:00	Web Application should only be accessible over HTTPS
+Healthy	2026-11-22T18:38:37.616110+00:00	Remote debugging should be turned off for Web Applications

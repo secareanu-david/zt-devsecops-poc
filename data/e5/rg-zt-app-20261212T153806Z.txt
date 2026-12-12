@@ -1,0 +1,26 @@
+== Snapshot of rg-zt-app at 2026-12-12T15:38:06Z
+== Secure Score (subscription-wide, the same for every resource group)
+Score
+---------
+ASC score
+== Policy compliance summary for rg-zt-app
+{
+  "nonCompliantPolicies": 1,
+  "nonCompliantResources": 1
+}
+== Non-compliant resource and assignment
+/subscriptions/<id>/resourcegroups/rg-zt-app/providers/microsoft.storage/storageaccounts/stztds2003	SecurityCenterBuiltIn
+== Defender assessments for rg-zt-app (status, name)
+Healthy	CORS should not allow every resource to access Web Applications
+Healthy	Diagnostic logs in App Service should be enabled
+Healthy	FTPS should be required in web apps
+Healthy	Managed identity should be enabled on web apps
+Healthy	Remote debugging should be turned off for Web Applications
+Healthy	Secure transfer to storage accounts should be enabled
+Healthy	Storage accounts should be migrated to new Azure Resource Manager resources
+Healthy	Storage accounts should prevent shared key access
+Healthy	Storage accounts should restrict network access using virtual network rules
+Healthy	TLS should be updated to the latest version for web apps
+Unhealthy	Storage account public access should be disallowed
+Unhealthy	Storage account should use a private link connection
+Unhealthy	Web Application should only be accessible over HTTPS

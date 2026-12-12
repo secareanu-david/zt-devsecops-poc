@@ -1,0 +1,10 @@
+{
+  "current": 7.07,
+  "displayName": "ASC score",
+  "id": "/subscriptions/eb726bdd-8dae-4521-9746-083042e7d3c5/providers/Microsoft.Security/secureScores/ascScore",
+  "max": 13,
+  "name": "ascScore",
+  "percentage": 0.5438,
+  "type": "Microsoft.Security/secureScores",
+  "weight": 69
+}

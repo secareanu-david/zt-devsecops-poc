@@ -1,0 +1,32 @@
+== Snapshot of rg-zt-baseline at 2026-12-12T15:35:09Z
+== Secure Score (subscription-wide, the same for every resource group)
+Score
+---------
+ASC score
+== Policy compliance summary for rg-zt-baseline
+{
+  "nonCompliantPolicies": 2,
+  "nonCompliantResources": 2
+}
+== Non-compliant resource and assignment
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.storage/storageaccounts/stztbaseds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.storage/storageaccounts/stztbaseds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.storage/storageaccounts/stztbaseds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	zt-app-https
+== Defender assessments for rg-zt-baseline (status, name)
+Healthy	CORS should not allow every resource to access Web Applications
+Healthy	FTPS should be required in web apps
+Healthy	Remote debugging should be turned off for Web Applications
+Healthy	Secure transfer to storage accounts should be enabled
+Healthy	Storage account public access should be disallowed
+Healthy	Storage accounts should be migrated to new Azure Resource Manager resources
+Healthy	TLS should be updated to the latest version for web apps
+Unhealthy	Diagnostic logs in App Service should be enabled
+Unhealthy	Managed identity should be enabled on web apps
+Unhealthy	Storage account should use a private link connection
+Unhealthy	Storage accounts should prevent shared key access
+Unhealthy	Storage accounts should restrict network access using virtual network rules
+Unhealthy	Web Application should only be accessible over HTTPS
