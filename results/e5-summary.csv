@@ -1,0 +1,4 @@
+group,snapshot,healthy,unhealthy,unhealthy_assessments
+baseline (defaults),rg-zt-baseline-20261212T153509Z.txt,7,6,Diagnostic logs in App Service should be enabled; Managed identity should be enabled on web apps; Storage account should use a private link connection; Storage accounts should prevent shared key access; Storage accounts should restrict network access using virtual network rules; Web Application should only be accessible over HTTPS
+"hardened, clean start",rg-zt-app-20261211T000934Z.txt,12,1,Storage account should use a private link connection
+"hardened, after drift (Defender lag)",rg-zt-app-20261212T153806Z.txt,10,3,Storage account public access should be disallowed; Storage account should use a private link connection; Web Application should only be accessible over HTTPS

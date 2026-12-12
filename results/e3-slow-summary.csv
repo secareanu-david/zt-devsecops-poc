@@ -1,0 +1,7 @@
+detector,scenario,seconds_after_injection
+Azure Policy (Audit),R1,894
+Azure Policy (Audit),R4,1148
+Defender CSPM export,R1,17507
+Defender CSPM export,R4,17502
+Scheduled safety net (fix),R1,39821
+Scheduled safety net (fix),R4,39816
