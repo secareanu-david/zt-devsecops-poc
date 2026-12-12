@@ -1,0 +1,5 @@
+metric,n,median_s,min_s,max_s,ci95_low_s,ci95_high_s,mean_s,sd_s
+to_workflow_start,10,113,96,137,108,127,116.3,12.7
+to_detect,10,139,121,164,130,151,140.7,13.9
+to_remediated,10,189,166,217,182,204,191.6,15.1
+apply_and_verify,10,50,44,64,45,56,50.9,6.8
