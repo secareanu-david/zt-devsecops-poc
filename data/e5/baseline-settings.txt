@@ -1,0 +1,16 @@
+== Baseline settings (all defaults) 2026-12-11T00:08:07Z
+{
+  "httpsOnly": false
+}
+{
+  "ftpsState": "FtpsOnly",
+  "http20Enabled": false,
+  "minTlsVersion": "1.2"
+}
+{
+  "httpsOnly": true,
+  "minTls": "TLS1_0",
+  "networkDefault": "Allow",
+  "publicBlobAccess": false,
+  "sharedKey": null
+}

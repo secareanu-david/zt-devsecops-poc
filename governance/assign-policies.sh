@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 MODE="${1:-Audit}"
-SCOPE=$(az group show -n rg-zt-app --query id -o tsv)
+SCOPE=$(az group show -n "${TARGET_RG:-rg-zt-app}" --query id -o tsv)
 
 assign() {   # $1 assignment name, $2 built-in display name, $3 optional params JSON
   local def
@@ -19,4 +19,4 @@ assign zt-app-tls     "App Service apps should use the latest TLS version"
 assign zt-app-ftps    "App Service apps should require FTPS only"
 assign zt-st-secure   "Secure transfer to storage accounts should be enabled" "$EFFECT"
 assign zt-st-public   "Storage account public access should be disallowed"   "$EFFECT"
-assign zt-ca-https    "Container Apps should only be accessible via HTTPS"
+# not available in this tenant (policy definition not found): assign zt-ca-https    "Container Apps should only be accessible via HTTPS"

@@ -1,0 +1,9 @@
+{
+  "trigger": "schedule",
+  "event_time": "",
+  "resource": "",
+  "workflow_started": "2026-12-11T15:13:26Z",
+  "check_finished": "2026-12-11T15:13:57Z",
+  "remediated": "",
+  "drift_tasks": 0
+}

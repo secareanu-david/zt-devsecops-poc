@@ -1,0 +1,4 @@
+Microsoft.App/containerApps/write
+Microsoft.Storage/storageAccounts/write
+Microsoft.Web/sites/config/write
+Microsoft.Web/sites/write

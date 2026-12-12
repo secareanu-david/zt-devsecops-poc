@@ -1,0 +1,95 @@
+injected R1 2026-12-11T22:38:05Z, R4 2026-12-11T22:38:10Z; event path paused from 2026-12-11T22:35:55Z; now 2026-12-12T15:34:39Z
+
+== A1. watcher: changes in the log
+utc,web_https_only,storage_public_blob,policy_noncompliant,defender_https_and_public
+2026-12-11T22:34:47Z,true,false,0,Healthy/Healthy
+2026-12-11T22:39:21Z,false,true,0,Healthy/Healthy
+2026-12-11T22:57:33Z,false,true,1,Healthy/Healthy
+2026-12-11T23:02:04Z,false,true,2,Healthy/Healthy
+watcher still running or cut off; last row: 2026-12-11T23:11:28Z,false,true,2,Healthy/Healthy
+
+== A2. drift present right now?
+web https_only: true   storage public blob: false
+
+== A3. scheduled safety-net runs after the injection
+run 48958739391 created 2026-12-12T09:38:01Z: drift_tasks=2 remediated=2026-12-12T09:41:46Z
+SAFETY NET FIXED IT: 39821 s after the R1 injection (663 min)
+
+== A4. Azure Policy: first NonCompliant and first Compliant after, per assignment
+first NonCompliant: 2026-12-11T22:52:59.418416+00:00 zt-app-https
+first NonCompliant: 2026-12-11T22:57:18.468162+00:00 zt-st-public
+Compliant again:    2026-12-12T09:44:14.691060+00:00 zt-app-https
+Compliant again:    2026-12-12T09:44:14.741133+00:00 zt-st-public
+
+== A5. Defender recommendations exported to Log Analytics
+Web Application should only be accessible over HTTPS	Unhealthy	PrimaryResult	2026-12-12T03:29:51.879Z
+Storage account public access should be disallowed	Unhealthy	PrimaryResult	2026-12-12T03:29:52.032Z
+PrimaryResult	2026-12-12T03:29:52.032Z	178
+
+== A6. control: every write to the web app and storage since the injection (time, caller, operation, short correlation id)
+2026-12-11T22:38:10.3087934Z	<user>	Microsoft.Web/sites/write	afe7bdc3
+2026-12-11T22:38:13.0160293Z	<user>	Microsoft.Storage/storageAccounts/write	8bb84c34
+2026-12-11T22:48:09.6605324Z	<user>	Microsoft.Web/sites/write	afe7bdc3
+2026-12-11T22:48:14.8849445Z	<user>	Microsoft.Storage/storageAccounts/write	8bb84c34
+
+== B. E5: baseline snapshot (rg-zt-baseline) and the clean rg-zt-app snapshot taken at the start
+--- baseline (data/e5/rg-zt-baseline-20261212T153509Z.txt)
+== Snapshot of rg-zt-baseline at 2026-12-12T15:35:09Z
+== Secure Score (subscription-wide, the same for every resource group)
+Score
+---------
+ASC score
+== Policy compliance summary for rg-zt-baseline
+{
+  "nonCompliantPolicies": 2,
+  "nonCompliantResources": 2
+}
+== Non-compliant resource and assignment
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.storage/storageaccounts/stztbaseds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.storage/storageaccounts/stztbaseds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.storage/storageaccounts/stztbaseds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	SecurityCenterBuiltIn
+/subscriptions/<id>/resourcegroups/rg-zt-baseline/providers/microsoft.web/sites/app-zt-base-ds2003	zt-app-https
+== Defender assessments for rg-zt-baseline (status, name)
+Healthy	CORS should not allow every resource to access Web Applications
+Healthy	FTPS should be required in web apps
+Healthy	Remote debugging should be turned off for Web Applications
+Healthy	Secure transfer to storage accounts should be enabled
+Healthy	Storage account public access should be disallowed
+Healthy	Storage accounts should be migrated to new Azure Resource Manager resources
+Healthy	TLS should be updated to the latest version for web apps
+Unhealthy	Diagnostic logs in App Service should be enabled
+Unhealthy	Managed identity should be enabled on web apps
+Unhealthy	Storage account should use a private link connection
+Unhealthy	Storage accounts should prevent shared key access
+Unhealthy	Storage accounts should restrict network access using virtual network rules
+Unhealthy	Web Application should only be accessible over HTTPS
+--- clean rg-zt-app (data/e5/rg-zt-app-20261211T000934Z.txt)
+== Snapshot of rg-zt-app at 2026-12-11T00:09:34Z
+== Secure Score (subscription-wide, the same for every resource group)
+Score
+---------
+ASC score
+== Policy compliance summary for rg-zt-app
+{
+  "nonCompliantPolicies": 1,
+  "nonCompliantResources": 1
+}
+== Non-compliant resource and assignment
+/subscriptions/<id>/resourcegroups/rg-zt-app/providers/microsoft.storage/storageaccounts/stztds2003	SecurityCenterBuiltIn
+== Defender assessments for rg-zt-app (status, name)
+Healthy	CORS should not allow every resource to access Web Applications
+Healthy	Diagnostic logs in App Service should be enabled
+Healthy	FTPS should be required in web apps
+Healthy	Managed identity should be enabled on web apps
+Healthy	Remote debugging should be turned off for Web Applications
+Healthy	Secure transfer to storage accounts should be enabled
+Healthy	Storage account public access should be disallowed
+Healthy	Storage accounts should be migrated to new Azure Resource Manager resources
+Healthy	Storage accounts should prevent shared key access
+Healthy	Storage accounts should restrict network access using virtual network rules
+Healthy	TLS should be updated to the latest version for web apps
+Healthy	Web Application should only be accessible over HTTPS
+Unhealthy	Storage account should use a private link connection
