@@ -151,7 +151,7 @@ jobs:
         run: |
           pipx install checkov==3.4.6
           checkov -d infra --framework ansible --soft-fail -o json > checkov.json || true
-      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         if: ${{ !cancelled() }}
         with:
           sarif_file: kics-out/results.sarif
